@@ -1,0 +1,27 @@
+/* =========================================================================
+   PROPUESTA A · «Casa luminosa»
+   La estructura de la VSL de LuxNails: promesa a la izquierda y video a la
+   derecha, todo a la vista sin bajar. Blanco con bandas color arena, botones
+   negros en píldora, titulares en frase (no en mayúsculas). Amarillo mínimo.
+   ========================================================================= */
+:root{
+  --bg:#FFFFFF; --ink:#141414; --soft:#5C5650; --line:rgba(20,20,20,.11);
+  --band:#F4EFE8; --band-ink:#141414; --band-soft:#5C5650; --band-line:rgba(20,20,20,.12);
+  --accent:#141414; --accent-ink:#FFFFFF; --accent-hover:#333;
+  --card:#FFFFFF; --r:14px; --r-lg:24px; --r-btn:999px;
+  --h-case:none; --h-track:-.025em; --h-lh:1.05;
+  --h1:clamp(34px,7.4vw,54px); --h2:clamp(28px,4.6vw,44px);
+}
+.hero--a{padding:26px 0 clamp(56px,8vw,88px)}
+.hero--a .hero__grid{display:grid;gap:26px}
+.hero--a .h1 em{background:linear-gradient(transparent 72%,rgba(255,212,0,.55) 72%,rgba(255,212,0,.55) 92%,transparent 92%);padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero--a .hero__lead{margin-top:18px}
+.hero--a .hero__act .cta-row{margin-top:26px}
+.band .fact,.band .steps .step{border-color:transparent}
+.final{background:var(--band)}
+
+@media (min-width:1024px){
+  .hero--a .hero__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;column-gap:56px;min-height:min(calc(100svh - var(--bar) - 24px),700px)}
+  .hero--a .h1{font-size:clamp(38px,3.5vw,52px)}
+  .hero--a{padding:8px 0 64px}
+}

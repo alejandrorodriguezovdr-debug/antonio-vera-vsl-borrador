@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuestas · Landing VSL de Antonio Vera</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#141414;--soft:#5C5C5C;--line:rgba(20,20,20,.12);--bg:#F5F3EF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:48px 20px 80px}
+  h1{font:400 clamp(30px,5vw,48px)/1.05 "Archivo Black",Arial,sans-serif;letter-spacing:-.02em}
+  .intro{color:var(--soft);margin-top:12px;max-width:60ch}
+  .grid{display:grid;gap:22px;margin-top:36px}
+  .card{display:grid;gap:18px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(0,0,0,.35)}
+  .shots{position:relative}
+  .shots .d{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  .shots .m{position:absolute;right:10px;bottom:-14px;width:24%;border-radius:12px;border:3px solid #fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+  .meta{padding:6px 4px 4px}
+  .tag{font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  h2{font:400 24px/1.1 "Archivo Black",Arial,sans-serif;margin-top:8px;letter-spacing:-.01em}
+  .meta p{color:var(--soft);margin-top:8px;font-size:15px}
+  .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:600}
+  .go svg{width:18px;height:18px}
+  .note{margin-top:40px;padding:18px 20px;border-radius:16px;background:#fff;border:1px dashed var(--line);color:var(--soft);font-size:14.5px}
+  @media (min-width:900px){ .grid{grid-template-columns:repeat(3,1fr)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Landing VSL de Antonio Vera: 3 propuestas</h1>
+  <p class="intro">Mismo contenido, misma estructura de VSL (la de LuxNails) y el mismo formulario por pasos de Silvestre con agenda. Lo que cambia es el ángulo visual. Abre cada una en compu y en celular, y prueba el botón: el formulario se abre en una ventana.</p>
+  <div class="grid">
+    <a class="card" href="a/">
+      <div class="shots"><img class="d" src="assets/img/prev-a-d.webp" alt="Propuesta A en computadora"><img class="m" src="assets/img/prev-a-m.webp" alt="Propuesta A en celular"></div>
+      <div class="meta"><span class="tag">Propuesta A</span><h2>Casa luminosa</h2><p>La estructura de LuxNails tal cual: promesa a la izquierda y video a la derecha, todo sin bajar. Blanco con bandas arena, botones negros en píldora, titulares en frase. La más cálida y cercana.</p><span class="go">Ver propuesta A<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </a>
+    <a class="card" href="b/">
+      <div class="shots"><img class="d" src="assets/img/prev-b-d.webp" alt="Propuesta B en computadora"><img class="m" src="assets/img/prev-b-m.webp" alt="Propuesta B en celular"></div>
+      <div class="meta"><span class="tag">Propuesta B</span><h2>Confianza azul</h2><p>Toma el azul de su traje: azul marino de confianza, como un banco o una lender. Foto real de Antonio frente a la casa y titulares en mayúsculas (su manual). La más seria y «de asesor financiero».</p><span class="go">Ver propuesta B<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </a>
+    <a class="card" href="c/">
+      <div class="shots"><img class="d" src="assets/img/prev-c-d.webp" alt="Propuesta C en computadora"><img class="m" src="assets/img/prev-c-m.webp" alt="Propuesta C en celular"></div>
+      <div class="meta"><span class="tag">Propuesta C</span><h2>Cinematográfica</h2><p>Abre con video real a pantalla completa: Antonio caminando frente a una casa nueva. Después, blanco editorial con fotos grandes. La que más se parece a la web de un realtor top.</p><span class="go">Ver propuesta C<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </a>
+  </div>
+  <p class="note">Borrador. El formulario está en modo demo: no envía datos y muestra horarios de ejemplo hasta conectar las 3 URLs de n8n (assets/js/n8n.config.js). Las fotos de casas salen de los videos crudos de Antonio (Dade City y Robie II).</p>
+</div>
+</body>
+</html>
