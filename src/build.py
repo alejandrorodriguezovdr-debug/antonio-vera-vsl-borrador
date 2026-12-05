@@ -6,7 +6,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from heroes import HEROES, PRELOAD, THEME  # noqa: E402
+from heroes import HEROES, PRELOAD, THEME, THEME_DARK, SCHEME  # noqa: E402
 
 BASE_URL = "https://alejandrorodriguezovdr-debug.github.io/antonio-vera-vsl-borrador/"
 
@@ -24,6 +24,8 @@ for v, hero in HEROES.items():
     html = (tpl.replace("{{VARIANT}}", v)
                .replace("{{HERO}}", hero)
                .replace("{{HERO_PRELOAD}}", PRELOAD[v])
+               .replace("{{THEME_COLOR_DARK}}", THEME_DARK[v])
+               .replace("{{COLOR_SCHEME}}", SCHEME[v])
                .replace("{{THEME_COLOR}}", THEME[v])
                .replace("{{OG_URL}}", f"{BASE_URL}assets/img/og-{v}.jpg")
                .replace("{{CONFIG}}", json.dumps(cfg, ensure_ascii=False)))

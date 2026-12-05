@@ -56,8 +56,12 @@
   const bar = $('#bar'), mbar = $('#mbar'), dialog = $('#agendar');
   const firstCta = $('.hero [data-cta], .vsl-sec [data-cta]');
   let pastFirst = false, finalInView = false;
+  // el botón fijo del celular no aparece si ya hay otro botón de agendar a la vista (nunca dos a la vez)
+  const ctaVisible = new Set();
+  const ioCta = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? ctaVisible.add(e.target) : ctaVisible.delete(e.target))); updMbar(); }, { threshold: 0.01 });
+  $$('[data-cta]').forEach((el) => { if (!el.closest('#mbar')) ioCta.observe(el); });
   const updMbar = () => {
-    const on = pastFirst && !finalInView && !dialog.open;
+    const on = pastFirst && !finalInView && !dialog.open && ctaVisible.size === 0;
     mbar.classList.toggle('is-on', on); mbar.setAttribute('aria-hidden', String(!on));
     $$('a', mbar).forEach((a) => { a.tabIndex = on ? 0 : -1; });
   };

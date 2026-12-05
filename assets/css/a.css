@@ -1,8 +1,9 @@
 /* =========================================================================
    PROPUESTA A · «Casa luminosa»
-   La estructura de la VSL de LuxNails: promesa a la izquierda y video a la
-   derecha, todo a la vista sin bajar. Blanco con bandas color arena, botones
-   negros en píldora, titulares en frase (no en mayúsculas). Amarillo mínimo.
+   Hero como LuxNails: título, subtítulo y debajo el video tipo YouTube (sin
+   marca, con el play titilando); el botón va justo debajo del video.
+   Blanco con bandas arena; en celulares/pantallas en modo oscuro cambia solo
+   a oscuro cálido. Botones en píldora, titulares en frase. Amarillo mínimo.
    ========================================================================= */
 :root{
   --bg:#FFFFFF; --ink:#141414; --soft:#5C5650; --line:rgba(20,20,20,.11);
@@ -10,18 +11,47 @@
   --accent:#141414; --accent-ink:#FFFFFF; --accent-hover:#333;
   --card:#FFFFFF; --r:14px; --r-lg:24px; --r-btn:999px;
   --h-case:none; --h-track:-.025em; --h-lh:1.05;
-  --h1:clamp(34px,7.4vw,54px); --h2:clamp(28px,4.6vw,44px);
+  --h1:clamp(32px,7.2vw,58px); --h2:clamp(28px,4.6vw,44px);
+  --portrait:linear-gradient(170deg,#EEE9E1,#E2DBD0);
+  --hl-mark:rgba(255,212,0,.55);
 }
-.hero--a{padding:26px 0 clamp(56px,8vw,88px)}
-.hero--a .hero__grid{display:grid;gap:26px}
-.hero--a .h1 em{background:linear-gradient(transparent 72%,rgba(255,212,0,.55) 72%,rgba(255,212,0,.55) 92%,transparent 92%);padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hero--a .hero__lead{margin-top:18px}
-.hero--a .hero__act .cta-row{margin-top:26px}
+
+/* ---------- modo oscuro automático (según el celular o la pantalla) ---------- */
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0F0F0E; --ink:#F3EFE8; --soft:#ADA69C; --line:rgba(243,239,232,.12);
+    --band:#1A1917; --band-ink:#F3EFE8; --band-soft:#ADA69C; --band-line:rgba(243,239,232,.12);
+    --accent:#F3EFE8; --accent-ink:#121212; --accent-hover:#FFFFFF;
+    --card:#1F1E1B;
+    --portrait:linear-gradient(170deg,#24221F,#181715);
+    --hl-mark:#FFD400; --hl-a:89%; --hl-b:95%;
+  }
+  .logo-on-light{display:none!important}
+  .logo-on-dark{display:block!important}
+  .about__ph{background:var(--portrait)}
+  .vsl,.phone,.offer__card{box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+  .form-error{background:#3A1414;color:#FFB4B4}
+  .err{color:#FF8A80}
+  .field.has-error input{border-color:#FF8A80}
+  .q.has-error .q__t{color:#FF8A80}
+  .modal::backdrop{background:rgba(0,0,0,.7)}
+}
+
+/* ---------- hero: título, subtítulo, video, botón ---------- */
+.hero--a{padding:clamp(28px,5vw,56px) 0 clamp(48px,7vw,80px)}
+.hero--a .hero__stack{display:grid;justify-items:center;text-align:center}
+.hero--a .eyebrow{margin-bottom:18px}
+.hero--a .h1{max-width:20ch}
+.hero--a .h1 em{background:linear-gradient(transparent var(--hl-a,72%),var(--hl-mark) var(--hl-a,72%),var(--hl-mark) var(--hl-b,92%),transparent var(--hl-b,92%));padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero--a .hero__lead{margin:18px auto 0;max-width:34em}
+.hero--a .vsl{width:100%;max-width:960px;margin-top:clamp(26px,4vw,40px)}
+.hero--a .hero__act{display:grid;justify-items:center}
+.hero--a .hero__act .cta-row{justify-content:center;margin-top:24px}
+.hero--a .hero__act .notes{justify-content:center;margin-top:14px}
+
+.about__ph{background:var(--portrait)}
 .band .fact,.band .steps .step{border-color:transparent}
 .final{background:var(--band)}
 
-@media (min-width:1024px){
-  .hero--a .hero__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;column-gap:56px;min-height:min(calc(100svh - var(--bar) - 24px),700px)}
-  .hero--a .h1{font-size:clamp(38px,3.5vw,52px)}
-  .hero--a{padding:8px 0 64px}
-}
+@media (max-width:520px){ .hero--a .eyebrow{font-size:11px;letter-spacing:.07em;gap:8px} }
