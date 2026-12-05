@@ -131,6 +131,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sold figcaption{display:grid;gap:8px}
 .sold figcaption b{font-weight:600;font-size:17px;line-height:1.45}
 .sold figcaption .mk{justify-self:start}
+.sold-hint{display:none;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--soft)}
+.sold-hint svg{width:18px;height:18px}
 
 /* ---------- pasos ---------- */
 .steps{list-style:none;display:grid;gap:14px;counter-reset:s}

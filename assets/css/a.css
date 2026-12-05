@@ -11,7 +11,7 @@
   --accent:#141414; --accent-ink:#FFFFFF; --accent-hover:#333;
   --card:#FFFFFF; --r:14px; --r-lg:24px; --r-btn:999px;
   --h-case:none; --h-track:-.025em; --h-lh:1.05;
-  --h1:clamp(32px,7.2vw,58px); --h2:clamp(28px,4.6vw,44px);
+  --h1:clamp(30px,7.6vw,58px); --h2:clamp(28px,4.6vw,44px);
   --portrait:linear-gradient(170deg,#EEE9E1,#E2DBD0);
   --hl-mark:rgba(255,212,0,.55);
 }
@@ -39,7 +39,7 @@
 }
 
 /* ---------- hero: título, subtítulo, video, botón ---------- */
-.hero--a{padding:clamp(28px,5vw,56px) 0 clamp(48px,7vw,80px)}
+.hero--a{padding:clamp(28px,5vw,56px) 0 clamp(8px,3vw,40px)}
 .hero--a .hero__stack{display:grid;justify-items:center;text-align:center}
 .hero--a .eyebrow{margin-bottom:18px}
 .hero--a .h1{max-width:20ch}
@@ -55,3 +55,11 @@
 .final{background:var(--band)}
 
 @media (max-width:520px){ .hero--a .eyebrow{font-size:11px;letter-spacing:.07em;gap:8px} }
+
+/* celular: los cierres se deslizan de lado (no alargan la página) */
+@media (max-width:759px){
+  .sold{grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);gap:14px;margin:0 calc(-1 * var(--pad));padding:0 var(--pad) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sold::-webkit-scrollbar{display:none}
+  .sold figure{scroll-snap-align:start}
+  .sold-hint{display:flex}
+}
